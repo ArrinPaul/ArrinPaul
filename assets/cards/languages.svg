@@ -7,15 +7,15 @@
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#58a6ff}.l{font-size:13px;fill:#c9d1d9}.v{font-size:13px;font-weight:600;fill:#c9d1d9}.m{font-size:11px;fill:#8b949e}.big{font-size:28px;font-weight:700;fill:#c9d1d9}</style>
 <text x="24" y="34" class="h">Most used languages</text>
 <clipPath id="bar"><rect x="24" y="50" width="447" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="50" width="290.2" height="10" fill="#3178c6"/>
-<rect x="314.2" y="50" width="77.0" height="10" fill="#f1e05a"/>
-<rect x="391.2" y="50" width="39.5" height="10" fill="#3572A5"/>
-<rect x="430.7" y="50" width="21.4" height="10" fill="#e34c26"/>
-<rect x="452.1" y="50" width="6.5" height="10" fill="#663399"/>
-<rect x="458.6" y="50" width="5.6" height="10" fill="#b07219"/>
+<rect x="24.0" y="50" width="290.1" height="10" fill="#3178c6"/>
+<rect x="314.1" y="50" width="77.6" height="10" fill="#f1e05a"/>
+<rect x="391.7" y="50" width="39.2" height="10" fill="#3572A5"/>
+<rect x="430.9" y="50" width="21.3" height="10" fill="#e34c26"/>
+<rect x="452.2" y="50" width="6.4" height="10" fill="#663399"/>
+<rect x="458.6" y="50" width="5.5" height="10" fill="#b07219"/>
 </g>
 <circle cx="29" cy="94" r="5" fill="#3178c6"/><text x="42" y="98" class="l">TypeScript</text><text x="239" y="98" class="v" text-anchor="end">64.9%</text>
-<circle cx="269" cy="94" r="5" fill="#f1e05a"/><text x="282" y="98" class="l">JavaScript</text><text x="479" y="98" class="v" text-anchor="end">17.2%</text>
+<circle cx="269" cy="94" r="5" fill="#f1e05a"/><text x="282" y="98" class="l">JavaScript</text><text x="479" y="98" class="v" text-anchor="end">17.4%</text>
 <circle cx="29" cy="122" r="5" fill="#3572A5"/><text x="42" y="126" class="l">Python</text><text x="239" y="126" class="v" text-anchor="end">8.8%</text>
 <circle cx="269" cy="122" r="5" fill="#e34c26"/><text x="282" y="126" class="l">HTML</text><text x="479" y="126" class="v" text-anchor="end">4.8%</text>
 <circle cx="29" cy="150" r="5" fill="#663399"/><text x="42" y="154" class="l">CSS</text><text x="239" y="154" class="v" text-anchor="end">1.4%</text>
