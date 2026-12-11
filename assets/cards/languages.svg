@@ -7,10 +7,10 @@
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#58a6ff}.l{font-size:13px;fill:#c9d1d9}.v{font-size:13px;font-weight:600;fill:#c9d1d9}.m{font-size:11px;fill:#8b949e}.big{font-size:28px;font-weight:700;fill:#c9d1d9}</style>
 <text x="24" y="34" class="h">Most used languages</text>
 <clipPath id="bar"><rect x="24" y="50" width="447" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="50" width="290.1" height="10" fill="#3178c6"/>
-<rect x="314.1" y="50" width="83.5" height="10" fill="#f1e05a"/>
-<rect x="397.6" y="50" width="36.0" height="10" fill="#3572A5"/>
-<rect x="433.6" y="50" width="19.4" height="10" fill="#e34c26"/>
+<rect x="24.0" y="50" width="290.3" height="10" fill="#3178c6"/>
+<rect x="314.3" y="50" width="83.5" height="10" fill="#f1e05a"/>
+<rect x="397.8" y="50" width="35.9" height="10" fill="#3572A5"/>
+<rect x="433.7" y="50" width="19.3" height="10" fill="#e34c26"/>
 <rect x="453.0" y="50" width="6.0" height="10" fill="#663399"/>
 <rect x="459.0" y="50" width="5.1" height="10" fill="#b07219"/>
 </g>
