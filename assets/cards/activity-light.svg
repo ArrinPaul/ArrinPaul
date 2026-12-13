@@ -6,12 +6,12 @@
 <rect x="1" y="1" rx="1.5" width="493" height="3" fill="url(#bar)" opacity=".85"/>
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#0969da}.l{font-size:13px;fill:#1f2328}.v{font-size:13px;font-weight:600;fill:#1f2328}.m{font-size:11px;fill:#59636e}.big{font-size:28px;font-weight:700;fill:#1f2328}</style>
 <text x="24" y="34" class="h">Last 30 days</text>
-<text x="471" y="34" class="m" text-anchor="end">853 contributions</text>
+<text x="471" y="34" class="m" text-anchor="end">854 contributions</text>
 <line x1="40" y1="146" x2="477" y2="146" stroke="#eaeef2"/><text x="32" y="150" class="m" text-anchor="end">0</text>
 <line x1="40" y1="100" x2="477" y2="100" stroke="#eaeef2"/><text x="32" y="104" class="m" text-anchor="end">60</text>
 <line x1="40" y1="54" x2="477" y2="54" stroke="#eaeef2"/><text x="32" y="58" class="m" text-anchor="end">120</text>
 <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7f37" stop-opacity=".45"/><stop offset="1" stop-color="#1a7f37" stop-opacity="0"/></linearGradient>
-<path d="M40.0 146.0 L55.1 137.6 L70.1 146.0 L85.2 60.1 L100.3 110.7 L115.3 140.6 L130.4 145.2 L145.5 142.2 L160.6 146.0 L175.6 146.0 L190.7 146.0 L205.8 142.2 L220.8 54.0 L235.9 124.5 L251.0 73.2 L266.0 111.5 L281.1 143.7 L296.2 142.2 L311.2 133.7 L326.3 110.0 L341.4 119.2 L356.4 146.0 L371.5 146.0 L386.6 146.0 L401.7 116.1 L416.7 92.3 L431.8 85.4 L446.9 97.7 L461.9 130.7 L477.0 145.2 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 146.0 L55.1 137.6 L70.1 146.0 L85.2 60.1 L100.3 110.7 L115.3 140.6 L130.4 145.2 L145.5 142.2 L160.6 146.0 L175.6 146.0 L190.7 146.0 L205.8 142.2 L220.8 54.0 L235.9 124.5 L251.0 73.2 L266.0 111.5 L281.1 143.7 L296.2 142.2 L311.2 133.7 L326.3 110.0 L341.4 119.2 L356.4 146.0 L371.5 146.0 L386.6 146.0 L401.7 116.1 L416.7 92.3 L431.8 85.4 L446.9 97.7 L461.9 130.7 L477.0 145.2" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40.0 146.0 L55.1 137.6 L70.1 146.0 L85.2 60.1 L100.3 110.7 L115.3 140.6 L130.4 145.2 L145.5 142.2 L160.6 146.0 L175.6 146.0 L190.7 146.0 L205.8 142.2 L220.8 54.0 L235.9 124.5 L251.0 73.2 L266.0 111.5 L281.1 143.7 L296.2 142.2 L311.2 133.7 L326.3 110.0 L341.4 119.2 L356.4 146.0 L371.5 146.0 L386.6 146.0 L401.7 116.1 L416.7 92.3 L431.8 85.4 L446.9 97.7 L461.9 129.9 L477.0 145.2 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 146.0 L55.1 137.6 L70.1 146.0 L85.2 60.1 L100.3 110.7 L115.3 140.6 L130.4 145.2 L145.5 142.2 L160.6 146.0 L175.6 146.0 L190.7 146.0 L205.8 142.2 L220.8 54.0 L235.9 124.5 L251.0 73.2 L266.0 111.5 L281.1 143.7 L296.2 142.2 L311.2 133.7 L326.3 110.0 L341.4 119.2 L356.4 146.0 L371.5 146.0 L386.6 146.0 L401.7 116.1 L416.7 92.3 L431.8 85.4 L446.9 97.7 L461.9 129.9 L477.0 145.2" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="40.0" cy="146.0" r="1.5" fill="#59636e"><title>Nov 14: 0</title></circle>
 <circle cx="55.1" cy="137.6" r="3" fill="#1a7f37"><title>Nov 15: 11</title></circle>
 <circle cx="70.1" cy="146.0" r="1.5" fill="#59636e"><title>Nov 16: 0</title></circle>
@@ -40,7 +40,7 @@
 <circle cx="416.7" cy="92.3" r="3" fill="#1a7f37"><title>Dec 9: 70</title></circle>
 <circle cx="431.8" cy="85.4" r="3" fill="#1a7f37"><title>Dec 10: 79</title></circle>
 <circle cx="446.9" cy="97.7" r="3" fill="#1a7f37"><title>Dec 11: 63</title></circle>
-<circle cx="461.9" cy="130.7" r="3" fill="#1a7f37"><title>Dec 12: 20</title></circle>
+<circle cx="461.9" cy="129.9" r="3" fill="#1a7f37"><title>Dec 12: 21</title></circle>
 <circle cx="477.0" cy="145.2" r="3" fill="#1a7f37"><title>Dec 13: 1</title></circle>
 <text x="40.0" y="166" class="m" text-anchor="middle">Nov 14</text>
 <text x="190.7" y="166" class="m" text-anchor="middle">Nov 24</text>
