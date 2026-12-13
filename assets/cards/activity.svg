@@ -45,5 +45,5 @@
 <text x="40.0" y="166" class="m" text-anchor="middle">Nov 14</text>
 <text x="190.7" y="166" class="m" text-anchor="middle">Nov 24</text>
 <text x="341.4" y="166" class="m" text-anchor="middle">Dec 4</text>
-<text x="477.0" y="166" class="m" text-anchor="middle">Dec 13</text>
+<text x="477.0" y="166" class="m" text-anchor="end">Dec 13</text>
 </svg>

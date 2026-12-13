@@ -1,8 +1,8 @@
 name: Update profile cards
 
 on:
-  schedule: # Every hour (at minute 7, since the top of the hour is busy). Commits only when something changed.
-    - cron: '7 * * * *'
+  schedule: # Every 6 hours (at minute 7, since the top of the hour is busy). Commits only when something changed.
+    - cron: '7 */6 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -10,6 +10,8 @@ on:
     paths:
       - 'scripts/generate-cards.mjs'
       - 'scripts/generate-tools.mjs'
+      - 'scripts/tool-logos.json'
+      - 'scripts/theme.mjs'
 
 # Share one queue with the activity workflow: both commit to this repository.
 concurrency:
@@ -37,8 +39,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           REQUIRE_PRIVATE: 'true'
 
-      - name: Generate the tools wall
+      # Scans my repositories' dependency files, so the stack shown is the stack actually used.
+      - name: Generate the tech stack wall
         run: node scripts/generate-tools.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
       - name: Commit changes
         run: |

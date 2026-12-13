@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" role="img" aria-labelledby="t d">
+<title id="t">Arrin Paul</title>
+<desc id="d">AIML student at Christ University (Class of 2028) building AI-powered web apps and data platforms. Seeking SWE and AI Engineer roles.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#101826"/></linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="0.5" stop-color="#a371f7"/><stop offset="1" stop-color="#3fb950"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#c9d1d9" stroke-opacity=".04"/></pattern>
+</defs>
+<style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.n{font-size:44px;font-weight:700;fill:#e6edf3}.s{font-size:18px;fill:#8b949e}.c{font-size:13px;font-weight:600}</style>
+<rect x="0.5" y="0.5" rx="10" width="999" height="209" fill="url(#bg)" stroke="#30363d"/>
+<rect x="1" y="1" rx="10" width="998" height="208" fill="url(#grid)"/>
+<rect x="1" y="1" rx="1.5" width="998" height="4" fill="url(#bar)" opacity=".9"/>
+<text x="48" y="80" class="n">Arrin Paul</text>
+<text x="48" y="112" class="s">Building AI-powered web apps and data platforms</text>
+<text x="48" y="138" class="s" style="font-size:15px">AIML student at Christ University, Class of 2028 · Seeking SWE and AI Engineer roles</text>
+<g transform="translate(48 158)">
+  <rect width="112" height="28" rx="14" fill="#161b22" stroke="#58a6ff" stroke-opacity=".6"/><text x="56" y="19" text-anchor="middle" class="c" fill="#58a6ff">TypeScript</text>
+  <rect x="122" width="88" height="28" rx="14" fill="#161b22" stroke="#3fb950" stroke-opacity=".6"/><text x="166" y="19" text-anchor="middle" class="c" fill="#3fb950">Python</text>
+  <rect x="220" width="138" height="28" rx="14" fill="#161b22" stroke="#a371f7" stroke-opacity=".6"/><text x="289" y="19" text-anchor="middle" class="c" fill="#a371f7">Machine learning</text>
+  <rect x="368" width="112" height="28" rx="14" fill="#161b22" stroke="#d29922" stroke-opacity=".6"/><text x="424" y="19" text-anchor="middle" class="c" fill="#d29922">Full stack</text>
+</g>
+<g transform="translate(860 105)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+  <path d="M-34 -22 L-56 0 L-34 22" stroke="#58a6ff"/>
+  <path d="M34 -22 L56 0 L34 22" stroke="#3fb950"/>
+  <path d="M10 -30 L-10 30" stroke="#a371f7"/>
+</g>
+<text x="952" y="186" text-anchor="end" class="s" style="font-size:13px">India</text>
+</svg>

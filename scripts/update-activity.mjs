@@ -35,7 +35,7 @@ async function api(path) {
       return await apiOnce(path);
     } catch (e) {
       lastError = e;
-      if (!/GitHub API (5dd|429|403)|fetch failed/.test(String(e.message))) throw e;
+      if (!/GitHub API (5\d\d|429|403)|fetch failed/.test(String(e.message))) throw e;
       await new Promise((r) => setTimeout(r, attempt * 2000));
     }
   }
@@ -110,15 +110,13 @@ export function buildBlock({ commits, repoCount, languages, publicOnly }) {
   const total = commits.length;
 
   const slotInfo = {
-    morning: ['Morning', "I'm an Early Bird"],
-    daytime: ['Daytime', "I'm a Daytime Coder"],
-    evening: ['Evening', "I'm an Evening Coder"],
-    night: ['Night', "I'm a Night Owl"],
+    morning: ['Morning   06-12', "I'm an Early Bird"],
+    daytime: ['Daytime   12-18', "I'm a Daytime Coder"],
+    evening: ['Evening   18-24', "I'm an Evening Coder"],
+    night: ['Night     00-06', "I'm a Night Owl"],
   };
   const topSlot = Object.entries(slots).sort((a, b) => b[1] - a[1])[0][0];
   const topDay = Object.entries(days).sort((a, b) => b[1] - a[1])[0][0];
-  const langEntries = Object.entries(languages).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const langTotal = langEntries.reduce((a, [, n]) => a + n, 0);
 
   const out = [];
   out.push(`**${slotInfo[topSlot][1]}**`, '', '```text');
@@ -126,11 +124,6 @@ export function buildBlock({ commits, repoCount, languages, publicOnly }) {
   out.push('```', `**I'm Most Productive on ${topDay}**`, '', '```text');
   for (const [name, n] of Object.entries(days)) out.push(row(name, n, 'commits', total));
   out.push('```', '');
-  if (langEntries.length > 0) {
-    out.push(`**I Mostly Code in ${langEntries[0][0]}**`, '', '```text');
-    for (const [name, n] of langEntries.slice(0, 6)) out.push(row(name, n, n === 1 ? 'repo' : 'repos', langTotal));
-    out.push('```', '');
-  }
   return out.join('\n');
 }
 

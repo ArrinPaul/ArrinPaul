@@ -5,13 +5,17 @@
 //   assets/cards/streak.svg     total contributions, current and longest streak since the account started
 //   assets/cards/languages.svg  language share across my own (non-fork) repositories, private ones included
 //   assets/cards/activity.svg   daily contributions for the last 30 days
-//   assets/cards/quote.svg      a programming quote that changes every day
+//   assets/cards/heatmap.svg    daily contributions for the last 12 months
+//   assets/cards/contributions.svg  pull requests to other people's public repositories, and how many were merged
+//
+// Each card is also written as <name>-light.svg for GitHub's light theme.
 //
 // Safety: every card is built in memory first. If any API call fails nothing is written, so the old
 // cards stay in place. Usage: GH_TOKEN=... node scripts/generate-cards.mjs [--dry-run]
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { toLight, lightName } from './theme.mjs';
 
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 const OUT = process.env.CARDS_DIR || 'assets/cards';
@@ -20,24 +24,9 @@ const DRY_RUN = process.argv.includes('--dry-run');
 const REQUIRE_PRIVATE = process.env.REQUIRE_PRIVATE === 'true';
 
 const C = { bg: '#0d1117', border: '#30363d', title: '#58a6ff', text: '#c9d1d9', muted: '#8b949e', accent: '#3fb950', grid: '#21262d' };
+// Repositories left off the Open Source card.
+const EXCLUDE_REPOS = new Set(['SedroulReivax/test-1', 'VishnuNambiar0602/PraharAI']);
 const FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif";
-
-const QUOTES = [
-  ['Premature optimization is the root of all evil.', 'Donald Knuth'],
-  ['Programs must be written for people to read, and only incidentally for machines to execute.', 'Harold Abelson'],
-  ['Simplicity is prerequisite for reliability.', 'Edsger W. Dijkstra'],
-  ['Talk is cheap. Show me the code.', 'Linus Torvalds'],
-  ['Make it work, make it right, make it fast.', 'Kent Beck'],
-  ['First, solve the problem. Then, write the code.', 'John Johnson'],
-  ['Any fool can write code that a computer can understand. Good programmers write code that humans can understand.', 'Martin Fowler'],
-  ['The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.', 'Brian Kernighan'],
-  ['The best way to predict the future is to invent it.', 'Alan Kay'],
-  ['Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.', 'Antoine de Saint-Exupéry'],
-  ['Deleted code is debugged code.', 'Jeff Sickel'],
-  ['The only way to go fast is to go well.', 'Robert C. Martin'],
-  ['Walking on water and developing software from a specification are easy if both are frozen.', 'Edward V. Berard'],
-  ['Code is like humor. When you have to explain it, it is bad.', 'Cory House'],
-];
 
 if (!TOKEN) {
   console.error('GH_TOKEN (or GITHUB_TOKEN) is required.');
@@ -123,8 +112,28 @@ async function loadData() {
     for (const w of d.viewer.contributionsCollection.contributionCalendar.weeks)
       for (const day of w.contributionDays) days.set(day.date, day.contributionCount);
   }
+  // Pull requests to repositories I do not own. Only public ones are listed, so anyone can check them.
+  const external = new Map();
+  let cursor = null;
+  do {
+    const page = await gql(
+      `query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
+        pageInfo { hasNextPage endCursor }
+        nodes { ... on PullRequest { merged repository { nameWithOwner isPrivate } } } } }`,
+      { q: `author:${v.login} is:pr -user:${v.login}`, after: cursor },
+    );
+    for (const pr of page.search.nodes) {
+      if (!pr.repository || pr.repository.isPrivate || EXCLUDE_REPOS.has(pr.repository.nameWithOwner)) continue;
+      const e = external.get(pr.repository.nameWithOwner) || { prs: 0, merged: 0 };
+      e.prs++;
+      if (pr.merged) e.merged++;
+      external.set(pr.repository.nameWithOwner, e);
+    }
+    cursor = page.search.pageInfo.hasNextPage ? page.search.pageInfo.endCursor : null;
+  } while (cursor);
+
   const calendar = v.contributionsCollection.contributionCalendar;
-  return { v, repos, days, yearTotal: calendar.totalContributions, weeks: calendar.weeks };
+  return { v, repos, days, external, yearTotal: calendar.totalContributions, weeks: calendar.weeks };
 }
 
 function streaks(days) {
@@ -163,7 +172,7 @@ function statsCard({ v, repos }) {
   const cc = v.contributionsCollection;
   const stars = repos.reduce((a, r) => a + r.stargazerCount, 0);
   const rows = [
-    ['Contributions, last 12 months', cc.contributionCalendar.totalContributions],
+    ['Public repositories', repos.filter((r) => !r.isPrivate).length],
     ['Commits, last 12 months', cc.totalCommitContributions],
     ['Pull requests, all time', v.pullRequests.totalCount],
     ['Code reviews, last 12 months', cc.totalPullRequestReviewContributions],
@@ -172,16 +181,20 @@ function statsCard({ v, repos }) {
     ['Pull requests merged', v.mergedPullRequests.totalCount],
     ['Followers', v.followers.totalCount],
   ];
+  // A row whose value is zero says nothing useful, so it is left out and the rest are spaced evenly.
+  const shown = rows.filter(([, val]) => val > 0);
+  const lines = Math.ceil(shown.length / 2);
+  const step = Math.min(38, 110 / Math.max(1, lines - 1));
   const body = [`<text x="24" y="34" class="h">GitHub stats: ${esc(v.name || v.login)}</text>`];
-  rows.forEach(([label, val], i) => {
+  shown.forEach(([label, val], i) => {
     const col = i % 2, row = Math.floor(i / 2);
-    const x = 24 + col * 240, y = 66 + row * 30;
+    const x = 24 + col * 240, y = Math.round(70 + row * step);
     body.push(`<text x="${x}" y="${y}" class="l">${esc(label)}</text><text x="${x + 215}" y="${y}" class="v" text-anchor="end">${fmt(val)}</text>`);
   });
-  return frame(495, 180, 'GitHub stats', body.join('\n'), 'Totals from GitHub: contributions, commits, pull requests, reviews, issues, stars and followers.');
+  return frame(495, 180, 'GitHub stats', body.join('\n'), 'Totals from GitHub: public repositories, commits, pull requests, reviews, issues, stars and followers.');
 }
 
-function streakCard({ days, yearTotal }) {
+function streakCard({ days }) {
   const s = streaks(days);
   const range = (r) => (r.len ? `${dayLabel(r.from)} - ${dayLabel(r.to)}` : 'No active streak');
   const col = (x, big, label, sub) =>
@@ -189,14 +202,14 @@ function streakCard({ days, yearTotal }) {
   const R = 34, circ = 2 * Math.PI * R, frac = s.longest.len ? Math.min(1, s.current.len / s.longest.len) : 0;
   const body = [
     `<text x="24" y="34" class="h">Contribution streak</text>`,
-    col(90, fmt(yearTotal), 'Contributions, last 12 months', `${fmt(s.total)} since ${dayLabel(s.since)} ${s.since.slice(0, 4)}`),
+    col(90, fmt(s.total), 'Total contributions', `since ${dayLabel(s.since)} ${s.since.slice(0, 4)}`),
     `<line x1="170" y1="62" x2="170" y2="156" stroke="${C.grid}"/>`,
     `<circle cx="247" cy="86" r="${R}" fill="none" stroke="${C.grid}" stroke-width="5"/><circle cx="247" cy="86" r="${R}" fill="none" stroke="#f0883e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(circ * frac).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 247 86)"/>`,
     `<text x="247" y="96" class="big" text-anchor="middle">${s.current.len}</text><text x="247" y="136" class="l" text-anchor="middle">Current streak (days)</text><text x="247" y="155" class="m" text-anchor="middle">${esc(range(s.current))}</text>`,
     `<line x1="330" y1="62" x2="330" y2="156" stroke="${C.grid}"/>`,
     col(412, `${s.longest.len}`, 'Longest streak (days)', range(s.longest)),
   ];
-  return frame(495, 180, 'Contribution streak', body.join('\n'), `${yearTotal} contributions in the last 12 months, current streak ${s.current.len} days, longest streak ${s.longest.len} days.`);
+  return frame(495, 180, 'Contribution streak', body.join('\n'), `${s.total} contributions since ${s.since}, current streak ${s.current.len} days, longest streak ${s.longest.len} days.`);
 }
 
 function languagesCard({ repos }) {
@@ -244,13 +257,14 @@ function activityCard({ days }) {
     `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity=".45"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></linearGradient>`,
     `<path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-linejoin="round"/>`,
     ...vals.map((v, i) => `<circle cx="${px(i).toFixed(1)}" cy="${py(v).toFixed(1)}" r="${v > 0 ? 3 : 1.5}" fill="${v > 0 ? C.accent : C.muted}"><title>${esc(dayLabel(dates[i]))}: ${v}</title></circle>`),
-    ...[0, 10, 20, 29].map((i) => `<text x="${px(i).toFixed(1)}" y="${H - 14}" class="m" text-anchor="middle">${esc(dayLabel(dates[i]))}</text>`),
+    ...[0, 10, 20, 29].map((i) => `<text x="${px(i).toFixed(1)}" y="${H - 14}" class="m" text-anchor="${i === 29 ? 'end' : 'middle'}">${esc(dayLabel(dates[i]))}</text>`),
   ];
   return frame(W, H, 'Contribution activity', body.join('\n'), `Daily contributions between ${dates[0]} and ${dates[dates.length - 1]}.`);
 }
 
 function heatmapCard({ weeks, yearTotal }) {
-  const cell = 11, gap = 3, L = 24, T = 52;
+  // Sized so the card is about as wide as two stat cards side by side, keeping text the same size when shown.
+  const cell = 14, gap = 4, L = 24, T = 56;
   const counts = weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)).filter((n) => n > 0).sort((a, b) => a - b);
   const q = (f) => counts[Math.min(counts.length - 1, Math.floor(counts.length * f))] || 1;
   const cuts = [q(0.25), q(0.5), q(0.75)];
@@ -276,26 +290,30 @@ function heatmapCard({ weeks, yearTotal }) {
   return frame(W, H, 'Contribution heatmap', body.join('\n'), `Heatmap of daily contributions over the last 12 months, ${yearTotal} in total.`);
 }
 
-function wrap(text, max) {
-  const lines = [];
-  let cur = '';
-  for (const w of text.split(' ')) {
-    if ((cur + ' ' + w).trim().length > max) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
-
-function quoteCard() {
-  const doy = Math.floor((Date.now() - Date.UTC(new Date().getUTCFullYear(), 0, 0)) / 86400000);
-  const [text, who] = QUOTES[doy % QUOTES.length];
-  const lines = wrap(text, 64);
-  const H = 70 + lines.length * 24;
+function contributionsCard({ external }) {
+  const list = [...external.entries()].sort((a, b) => b[1].merged - a[1].merged || b[1].prs - a[1].prs).slice(0, 6);
+  const W = 998, rowH = 34, T = 72;
+  const H = T + Math.max(1, list.length) * rowH + 14;
+  const prs = list.reduce((a, [, e]) => a + e.prs, 0), merged = list.reduce((a, [, e]) => a + e.merged, 0);
   const body = [
-    ...lines.map((l, i) => `<text x="400" y="${42 + i * 24}" class="l" font-size="16" text-anchor="middle" font-style="italic" style="font-size:16px">${i === 0 ? '“' : ''}${esc(l)}${i === lines.length - 1 ? '”' : ''}</text>`),
-    `<text x="400" y="${H - 18}" class="m" text-anchor="middle">${esc(who)}</text>`,
+    `<text x="24" y="34" class="h">Open-source contributions</text>`,
+    `<text x="${W - 24}" y="34" class="m" text-anchor="end">${fmt(merged)} of ${fmt(prs)} pull requests merged, across ${list.length} public repositories</text>`,
+    `<text x="24" y="60" class="m">Repository</text><text x="560" y="60" class="m">Merged</text><text x="${W - 24}" y="60" class="m" text-anchor="end">Pull requests</text>`,
   ];
-  return { svg: frame(800, H, 'Quote of the day', body.join('\n'), `${text} ${who}`), text };
+  if (list.length === 0) body.push(`<text x="24" y="${T + 20}" class="l">No pull requests to other repositories yet.</text>`);
+  list.forEach(([name, e], i) => {
+    const y = T + i * rowH;
+    const barW = 300, frac = e.prs ? e.merged / e.prs : 0;
+    body.push(
+      `<line x1="24" y1="${y}" x2="${W - 24}" y2="${y}" stroke="${C.grid}"/>`,
+      `<text x="24" y="${y + 22}" class="v">${esc(name)}</text>`,
+      `<rect x="560" y="${y + 12}" width="${barW}" height="10" rx="5" fill="${C.grid}"/>`,
+      `<rect x="560" y="${y + 12}" width="${(barW * frac).toFixed(1)}" height="10" rx="5" fill="${C.accent}"/>`,
+      `<text x="${560 + barW + 12}" y="${y + 22}" class="m">${e.merged} merged</text>`,
+      `<text x="${W - 24}" y="${y + 22}" class="v" text-anchor="end">${e.prs}</text>`,
+    );
+  });
+  return frame(W, H, 'Open-source contributions', body.join('\n'), `Pull requests to other people's public repositories: ${list.map(([n, e]) => `${n} ${e.merged} of ${e.prs} merged`).join(', ')}.`);
 }
 
 // ---------- main ----------
@@ -308,7 +326,7 @@ async function main() {
     'languages.svg': languagesCard(data),
     'activity.svg': activityCard(data),
     'heatmap.svg': heatmapCard(data),
-    'quote.svg': quoteCard().svg,
+    'contributions.svg': contributionsCard(data),
   };
   const s = streaks(data.days);
   console.log(`user=${data.v.login} repos=${data.repos.length} total=${s.total} current=${s.current.len} longest=${s.longest.len}`);
@@ -317,8 +335,11 @@ async function main() {
     return;
   }
   fs.mkdirSync(OUT, { recursive: true });
-  for (const [name, svg] of Object.entries(cards)) fs.writeFileSync(path.join(OUT, name), svg);
-  console.log(`Wrote ${Object.keys(cards).length} cards to ${OUT}`);
+  for (const [name, svg] of Object.entries(cards)) {
+    fs.writeFileSync(path.join(OUT, name), svg);
+    fs.writeFileSync(path.join(OUT, lightName(name)), toLight(svg));
+  }
+  console.log(`Wrote ${Object.keys(cards).length} cards to ${OUT}, each in dark and light`);
 }
 
 main().catch((e) => {

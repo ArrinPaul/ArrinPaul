@@ -9,8 +9,6 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - 'open-dev-atlas/**'
 
 concurrency:
   group: pacman-graph
