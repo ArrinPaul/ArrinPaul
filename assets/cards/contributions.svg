@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="998" height="154" viewBox="0 0 998 154" role="img" aria-labelledby="t d">
-<title id="t">Open-source contributions</title><desc id="d">Pull requests to other people's public repositories: Humming-Drops/Humming-Drops-website 21 of 22 merged, IEEE-CU/SB-APP 8 of 11 merged.</desc>
+<title id="t">Open-source contributions</title><desc id="d">Pull requests to other people's public repositories: Humming-Drops/Humming-Drops-website 21 of 22 merged, IEEE-CU/SB-APP 8 of 12 merged.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#101826"/></linearGradient>
 <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="0.5" stop-color="#a371f7"/><stop offset="1" stop-color="#3fb950"/></linearGradient></defs>
 <rect x="0.5" y="0.5" rx="8" width="997" height="153" fill="url(#bg)" stroke="#30363d"/>
 <rect x="1" y="1" rx="1.5" width="996" height="3" fill="url(#bar)" opacity=".85"/>
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#58a6ff}.l{font-size:13px;fill:#c9d1d9}.v{font-size:13px;font-weight:600;fill:#c9d1d9}.m{font-size:11px;fill:#8b949e}.big{font-size:28px;font-weight:700;fill:#c9d1d9}</style>
 <text x="24" y="34" class="h">Open-source contributions</text>
-<text x="974" y="34" class="m" text-anchor="end">29 of 33 pull requests merged, across 2 public repositories</text>
+<text x="974" y="34" class="m" text-anchor="end">29 of 34 pull requests merged, across 2 public repositories</text>
 <text x="24" y="60" class="m">Repository</text><text x="560" y="60" class="m">Merged</text><text x="974" y="60" class="m" text-anchor="end">Pull requests</text>
 <line x1="24" y1="72" x2="974" y2="72" stroke="#21262d"/>
 <text x="24" y="94" class="v">Humming-Drops/Humming-Drops-website</text>
@@ -17,7 +17,7 @@
 <line x1="24" y1="106" x2="974" y2="106" stroke="#21262d"/>
 <text x="24" y="128" class="v">IEEE-CU/SB-APP</text>
 <rect x="560" y="118" width="300" height="10" rx="5" fill="#21262d"/>
-<rect x="560" y="118" width="218.2" height="10" rx="5" fill="#3fb950"/>
+<rect x="560" y="118" width="200.0" height="10" rx="5" fill="#3fb950"/>
 <text x="872" y="128" class="m">8 merged</text>
-<text x="974" y="128" class="v" text-anchor="end">11</text>
+<text x="974" y="128" class="v" text-anchor="end">12</text>
 </svg>
