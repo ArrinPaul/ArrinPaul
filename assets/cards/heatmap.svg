@@ -385,6 +385,7 @@
 <rect x="942" y="164" width="14" height="14" rx="2" fill="#161b22"><title>Dec 19: 0</title></rect>
 <rect x="960" y="56" width="14" height="14" rx="2" fill="#39d353"><title>Dec 20: 89</title></rect>
 <rect x="960" y="74" width="14" height="14" rx="2" fill="#39d353"><title>Dec 21: 124</title></rect>
+<rect x="960" y="92" width="14" height="14" rx="2" fill="#161b22"><title>Dec 22: 0</title></rect>
 <text x="842" y="213" class="m">Less</text>
 <rect x="874" y="204" width="11" height="11" rx="2" fill="#161b22"/>
 <rect x="888" y="204" width="11" height="11" rx="2" fill="#0e4429"/>
