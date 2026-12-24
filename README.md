@@ -70,21 +70,21 @@ I'm an AIML student at Christ University (Class of 2028), based in India. I buil
 **I'm a Daytime Coder**
 
 ```text
-Morning   06-12          497 commits         ████░░░░░░░░░░░░░░░░░░░░░   15.53 % 
-Daytime   12-18          1139 commits        █████████░░░░░░░░░░░░░░░░   35.58 % 
-Evening   18-24          982 commits         ████████░░░░░░░░░░░░░░░░░   30.68 % 
-Night     00-06          583 commits         █████░░░░░░░░░░░░░░░░░░░░   18.21 % 
+Morning   06-12          522 commits         ████░░░░░░░░░░░░░░░░░░░░░   16.11 % 
+Daytime   12-18          1139 commits        █████████░░░░░░░░░░░░░░░░   35.14 % 
+Evening   18-24          990 commits         ████████░░░░░░░░░░░░░░░░░   30.55 % 
+Night     00-06          590 commits         █████░░░░░░░░░░░░░░░░░░░░   18.20 % 
 ```
 **I'm Most Productive on Tuesday**
 
 ```text
-Monday                   453 commits         ████░░░░░░░░░░░░░░░░░░░░░   14.15 % 
-Tuesday                  775 commits         ██████░░░░░░░░░░░░░░░░░░░   24.21 % 
-Wednesday                532 commits         ████░░░░░░░░░░░░░░░░░░░░░   16.62 % 
-Thursday                 388 commits         ███░░░░░░░░░░░░░░░░░░░░░░   12.12 % 
-Friday                   307 commits         ██░░░░░░░░░░░░░░░░░░░░░░░   09.59 % 
-Saturday                 386 commits         ███░░░░░░░░░░░░░░░░░░░░░░   12.06 % 
-Sunday                   360 commits         ███░░░░░░░░░░░░░░░░░░░░░░   11.25 % 
+Monday                   453 commits         ███░░░░░░░░░░░░░░░░░░░░░░   13.98 % 
+Tuesday                  788 commits         ██████░░░░░░░░░░░░░░░░░░░   24.31 % 
+Wednesday                532 commits         ████░░░░░░░░░░░░░░░░░░░░░   16.41 % 
+Thursday                 415 commits         ███░░░░░░░░░░░░░░░░░░░░░░   12.80 % 
+Friday                   307 commits         ██░░░░░░░░░░░░░░░░░░░░░░░   09.47 % 
+Saturday                 386 commits         ███░░░░░░░░░░░░░░░░░░░░░░   11.91 % 
+Sunday                   360 commits         ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
 ```
 
 <!--END_SECTION:activity-->
