@@ -6,12 +6,12 @@
 <rect x="1" y="1" rx="1.5" width="493" height="3" fill="url(#bar)" opacity=".85"/>
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#0969da}.l{font-size:13px;fill:#1f2328}.v{font-size:13px;font-weight:600;fill:#1f2328}.m{font-size:11px;fill:#59636e}.big{font-size:28px;font-weight:700;fill:#1f2328}</style>
 <text x="24" y="34" class="h">Last 30 days</text>
-<text x="471" y="34" class="m" text-anchor="end">1,105 contributions</text>
+<text x="471" y="34" class="m" text-anchor="end">1,116 contributions</text>
 <line x1="40" y1="146" x2="477" y2="146" stroke="#eaeef2"/><text x="32" y="150" class="m" text-anchor="end">0</text>
 <line x1="40" y1="100" x2="477" y2="100" stroke="#eaeef2"/><text x="32" y="104" class="m" text-anchor="end">79</text>
 <line x1="40" y1="54" x2="477" y2="54" stroke="#eaeef2"/><text x="32" y="58" class="m" text-anchor="end">158</text>
 <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7f37" stop-opacity=".45"/><stop offset="1" stop-color="#1a7f37" stop-opacity="0"/></linearGradient>
-<path d="M40.0 144.3 L55.1 143.1 L70.1 136.7 L85.2 118.6 L100.3 125.6 L115.3 146.0 L130.4 146.0 L145.5 146.0 L160.6 123.3 L175.6 105.2 L190.7 100.0 L205.8 109.3 L220.8 133.8 L235.9 145.4 L251.0 144.3 L266.0 129.7 L281.1 112.2 L296.2 69.1 L311.2 136.1 L326.3 146.0 L341.4 94.2 L356.4 73.8 L371.5 54.0 L386.6 137.8 L401.7 120.4 L416.7 117.5 L431.8 140.2 L446.9 146.0 L461.9 146.0 L477.0 146.0 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 144.3 L55.1 143.1 L70.1 136.7 L85.2 118.6 L100.3 125.6 L115.3 146.0 L130.4 146.0 L145.5 146.0 L160.6 123.3 L175.6 105.2 L190.7 100.0 L205.8 109.3 L220.8 133.8 L235.9 145.4 L251.0 144.3 L266.0 129.7 L281.1 112.2 L296.2 69.1 L311.2 136.1 L326.3 146.0 L341.4 94.2 L356.4 73.8 L371.5 54.0 L386.6 137.8 L401.7 120.4 L416.7 117.5 L431.8 140.2 L446.9 146.0 L461.9 146.0 L477.0 146.0" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40.0 144.3 L55.1 143.1 L70.1 136.7 L85.2 118.6 L100.3 125.6 L115.3 146.0 L130.4 146.0 L145.5 146.0 L160.6 123.3 L175.6 105.2 L190.7 100.0 L205.8 109.3 L220.8 133.8 L235.9 145.4 L251.0 144.3 L266.0 129.7 L281.1 112.2 L296.2 69.1 L311.2 136.1 L326.3 146.0 L341.4 94.2 L356.4 73.8 L371.5 54.0 L386.6 137.8 L401.7 120.4 L416.7 117.5 L431.8 138.4 L446.9 146.0 L461.9 146.0 L477.0 141.3 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 144.3 L55.1 143.1 L70.1 136.7 L85.2 118.6 L100.3 125.6 L115.3 146.0 L130.4 146.0 L145.5 146.0 L160.6 123.3 L175.6 105.2 L190.7 100.0 L205.8 109.3 L220.8 133.8 L235.9 145.4 L251.0 144.3 L266.0 129.7 L281.1 112.2 L296.2 69.1 L311.2 136.1 L326.3 146.0 L341.4 94.2 L356.4 73.8 L371.5 54.0 L386.6 137.8 L401.7 120.4 L416.7 117.5 L431.8 138.4 L446.9 146.0 L461.9 146.0 L477.0 141.3" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="40.0" cy="144.3" r="3" fill="#1a7f37"><title>Nov 30: 3</title></circle>
 <circle cx="55.1" cy="143.1" r="3" fill="#1a7f37"><title>Dec 1: 5</title></circle>
 <circle cx="70.1" cy="136.7" r="3" fill="#1a7f37"><title>Dec 2: 16</title></circle>
@@ -38,10 +38,10 @@
 <circle cx="386.6" cy="137.8" r="3" fill="#1a7f37"><title>Dec 23: 14</title></circle>
 <circle cx="401.7" cy="120.4" r="3" fill="#1a7f37"><title>Dec 24: 44</title></circle>
 <circle cx="416.7" cy="117.5" r="3" fill="#1a7f37"><title>Dec 25: 49</title></circle>
-<circle cx="431.8" cy="140.2" r="3" fill="#1a7f37"><title>Dec 26: 10</title></circle>
+<circle cx="431.8" cy="138.4" r="3" fill="#1a7f37"><title>Dec 26: 13</title></circle>
 <circle cx="446.9" cy="146.0" r="1.5" fill="#59636e"><title>Dec 27: 0</title></circle>
 <circle cx="461.9" cy="146.0" r="1.5" fill="#59636e"><title>Dec 28: 0</title></circle>
-<circle cx="477.0" cy="146.0" r="1.5" fill="#59636e"><title>Dec 29: 0</title></circle>
+<circle cx="477.0" cy="141.3" r="3" fill="#1a7f37"><title>Dec 29: 8</title></circle>
 <text x="40.0" y="166" class="m" text-anchor="middle">Nov 30</text>
 <text x="190.7" y="166" class="m" text-anchor="middle">Dec 10</text>
 <text x="341.4" y="166" class="m" text-anchor="middle">Dec 20</text>
