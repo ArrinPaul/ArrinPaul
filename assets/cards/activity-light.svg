@@ -6,12 +6,12 @@
 <rect x="1" y="1" rx="1.5" width="493" height="3" fill="url(#bar)" opacity=".85"/>
 <style>text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}.h{font-size:16px;font-weight:600;fill:#0969da}.l{font-size:13px;fill:#1f2328}.v{font-size:13px;font-weight:600;fill:#1f2328}.m{font-size:11px;fill:#59636e}.big{font-size:28px;font-weight:700;fill:#1f2328}</style>
 <text x="24" y="34" class="h">Last 30 days</text>
-<text x="471" y="34" class="m" text-anchor="end">1,143 contributions</text>
+<text x="471" y="34" class="m" text-anchor="end">1,202 contributions</text>
 <line x1="40" y1="146" x2="477" y2="146" stroke="#eaeef2"/><text x="32" y="150" class="m" text-anchor="end">0</text>
 <line x1="40" y1="99.71779141104295" x2="477" y2="99.71779141104295" stroke="#eaeef2"/><text x="32" y="103.71779141104295" class="m" text-anchor="end">82</text>
 <line x1="40" y1="54" x2="477" y2="54" stroke="#eaeef2"/><text x="32" y="58" class="m" text-anchor="end">163</text>
 <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7f37" stop-opacity=".45"/><stop offset="1" stop-color="#1a7f37" stop-opacity="0"/></linearGradient>
-<path d="M40.0 143.2 L55.1 137.0 L70.1 119.5 L85.2 126.2 L100.3 146.0 L115.3 146.0 L130.4 146.0 L145.5 124.0 L160.6 106.5 L175.6 101.4 L190.7 110.4 L205.8 134.1 L220.8 145.4 L235.9 144.3 L251.0 130.2 L266.0 113.3 L281.1 71.5 L296.2 136.4 L311.2 146.0 L326.3 95.8 L341.4 76.0 L356.4 54.0 L371.5 135.8 L386.6 117.2 L401.7 117.2 L416.7 138.7 L431.8 146.0 L446.9 146.0 L461.9 141.5 L477.0 139.2 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 143.2 L55.1 137.0 L70.1 119.5 L85.2 126.2 L100.3 146.0 L115.3 146.0 L130.4 146.0 L145.5 124.0 L160.6 106.5 L175.6 101.4 L190.7 110.4 L205.8 134.1 L220.8 145.4 L235.9 144.3 L251.0 130.2 L266.0 113.3 L281.1 71.5 L296.2 136.4 L311.2 146.0 L326.3 95.8 L341.4 76.0 L356.4 54.0 L371.5 135.8 L386.6 117.2 L401.7 117.2 L416.7 138.7 L431.8 146.0 L446.9 146.0 L461.9 141.5 L477.0 139.2" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40.0 143.2 L55.1 137.0 L70.1 119.5 L85.2 126.2 L100.3 146.0 L115.3 146.0 L130.4 146.0 L145.5 124.0 L160.6 106.5 L175.6 101.4 L190.7 110.4 L205.8 134.1 L220.8 145.4 L235.9 144.3 L251.0 130.2 L266.0 113.3 L281.1 71.5 L296.2 136.4 L311.2 146.0 L326.3 95.8 L341.4 76.0 L356.4 54.0 L371.5 135.8 L386.6 117.2 L401.7 108.7 L416.7 135.3 L431.8 146.0 L446.9 146.0 L461.9 139.2 L477.0 120.0 L477.0 146 L40.0 146 Z" fill="url(#g)"/><path d="M40.0 143.2 L55.1 137.0 L70.1 119.5 L85.2 126.2 L100.3 146.0 L115.3 146.0 L130.4 146.0 L145.5 124.0 L160.6 106.5 L175.6 101.4 L190.7 110.4 L205.8 134.1 L220.8 145.4 L235.9 144.3 L251.0 130.2 L266.0 113.3 L281.1 71.5 L296.2 136.4 L311.2 146.0 L326.3 95.8 L341.4 76.0 L356.4 54.0 L371.5 135.8 L386.6 117.2 L401.7 108.7 L416.7 135.3 L431.8 146.0 L446.9 146.0 L461.9 139.2 L477.0 120.0" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="40.0" cy="143.2" r="3" fill="#1a7f37"><title>Dec 1: 5</title></circle>
 <circle cx="55.1" cy="137.0" r="3" fill="#1a7f37"><title>Dec 2: 16</title></circle>
 <circle cx="70.1" cy="119.5" r="3" fill="#1a7f37"><title>Dec 3: 47</title></circle>
@@ -36,12 +36,12 @@
 <circle cx="356.4" cy="54.0" r="3" fill="#1a7f37"><title>Dec 22: 163</title></circle>
 <circle cx="371.5" cy="135.8" r="3" fill="#1a7f37"><title>Dec 23: 18</title></circle>
 <circle cx="386.6" cy="117.2" r="3" fill="#1a7f37"><title>Dec 24: 51</title></circle>
-<circle cx="401.7" cy="117.2" r="3" fill="#1a7f37"><title>Dec 25: 51</title></circle>
-<circle cx="416.7" cy="138.7" r="3" fill="#1a7f37"><title>Dec 26: 13</title></circle>
+<circle cx="401.7" cy="108.7" r="3" fill="#1a7f37"><title>Dec 25: 66</title></circle>
+<circle cx="416.7" cy="135.3" r="3" fill="#1a7f37"><title>Dec 26: 19</title></circle>
 <circle cx="431.8" cy="146.0" r="1.5" fill="#59636e"><title>Dec 27: 0</title></circle>
 <circle cx="446.9" cy="146.0" r="1.5" fill="#59636e"><title>Dec 28: 0</title></circle>
-<circle cx="461.9" cy="141.5" r="3" fill="#1a7f37"><title>Dec 29: 8</title></circle>
-<circle cx="477.0" cy="139.2" r="3" fill="#1a7f37"><title>Dec 30: 12</title></circle>
+<circle cx="461.9" cy="139.2" r="3" fill="#1a7f37"><title>Dec 29: 12</title></circle>
+<circle cx="477.0" cy="120.0" r="3" fill="#1a7f37"><title>Dec 30: 46</title></circle>
 <text x="40.0" y="166" class="m" text-anchor="middle">Dec 1</text>
 <text x="190.7" y="166" class="m" text-anchor="middle">Dec 11</text>
 <text x="341.4" y="166" class="m" text-anchor="middle">Dec 21</text>
